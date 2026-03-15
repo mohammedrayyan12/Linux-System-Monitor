@@ -2,6 +2,7 @@
 
 #include "custom_include/memory_info.h"
 #include "custom_include/process_info.h"
+#include "custom_include/sys_info.h"
 
 void ui_menu() {
     initscr();
@@ -10,12 +11,13 @@ void ui_menu() {
     keypad(stdscr, TRUE); // enable arrow keys
 
     char *choices[] = { "Processes", "CPU Usage", "Memory Info", "Exit" }; // options in menu
+    size_t len_menu = sizeof choices/ sizeof(char *);
     int choice;
     int highlight = 0;
 
     while(1) {
         // menu
-        for(int i = 0; i < 4; i++) {
+        for(int i = 0; i < len_menu; i++) {
             if(i == highlight) 
                 attron(A_REVERSE); // highlight the selected option
             
@@ -28,15 +30,38 @@ void ui_menu() {
 
         switch(choice) {
             case KEY_UP:
-                highlight = (highlight == 0) ? 3 : highlight - 1;
+                highlight = (highlight == 0) ? len_menu-1 : highlight - 1;
                 break;
             case KEY_DOWN:
-                highlight = (highlight == 3) ? 0 : highlight + 1;
+                highlight = (highlight == len_menu-1) ? 0 : highlight + 1;
                 break;
             case KEY_RIGHT:  // Fall through
             case 10:        // Enter key
-                if(highlight == 3) goto end; // Exit selected
-                else if (highlight == 2) {
+                if(highlight == len_menu-1) goto end; // Exit selected
+
+                else if (highlight == 0) {  // Processes
+                    clear();
+
+                    get_process_info();
+
+                    mvprintw(LINES - 1, 0, "Press any key to return to menu...");
+                    refresh();        
+                    
+                    getch();          // PAUSE 
+                    clear();
+                }
+                else if (highlight == 1) {  // CPU Usage
+                    clear();
+
+                    get_sys_info();
+
+                    mvprintw(LINES - 1, 0, "Press any key to return to menu...");
+                    refresh();        
+                    
+                    getch();          // PAUSE 
+                    clear();
+                }
+                else if (highlight == 2) {  // Memory Info
                     clear();
                     
                     get_memory_info(); 
