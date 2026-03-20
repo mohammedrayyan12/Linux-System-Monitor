@@ -17,7 +17,9 @@ BUILD_DIR = ./compiledCode
 TARGET = $(BUILD_DIR)/$(MAIN_FILE)
 
 # List of source files
-SRCS = sys_info.c process_info.c memory_info.c ui_menu.c $(MAIN_FILE).c
+#SRCS = sys_info.c process_info.c memory_info.c ui_menu.c battery_info.c $(MAIN_FILE).c
+SRCS = ./*.c
+
 
 # The default rule: build the target
 all: $(TARGET)
@@ -32,7 +34,7 @@ $(BUILD_DIR):
 
 # Rule to clean up the folder
 clean:
-	rm -f $(TARGET)
+	rm -rf $(BUILD_DIR)
 
 # Rule to run
 run:

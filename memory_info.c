@@ -37,6 +37,8 @@ void get_memory_info() {
     
     }
 
+    fclose(proc_mem);
+
     // % consumption of memory
     float usedPercentage = (1 - (dict.avalaible_val / dict.total_val)) * 100;
 

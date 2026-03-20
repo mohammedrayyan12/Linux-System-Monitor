@@ -3,6 +3,7 @@
 #include "custom_include/memory_info.h"
 #include "custom_include/process_info.h"
 #include "custom_include/sys_info.h"
+#include "custom_include/battery_info.h"
 
 void ui_menu() {
     initscr();
@@ -10,7 +11,7 @@ void ui_menu() {
     curs_set(0);        
     keypad(stdscr, TRUE); // enable arrow keys
 
-    char *choices[] = { "Processes", "CPU Usage", "Memory Info", "Exit" }; // options in menu
+    char *choices[] = { "Processes", "CPU Usage", "Memory Info", "Battery Info", "Exit" }; // options in menu
     size_t len_menu = sizeof choices/ sizeof(char *);
     int choice;
     int highlight = 0;
@@ -37,43 +38,36 @@ void ui_menu() {
                 break;
             case KEY_RIGHT:  // Fall through
             case 10:        // Enter key
-                if(highlight == len_menu-1) goto end; // Exit selected
 
-                else if (highlight == 0) {  // Processes
-                    clear();
+                clear();   // clear ui
 
+                if(highlight == len_menu-1) // Exit selected
+                    goto end;
+
+                else if (highlight == 0) // Processes
                     get_process_info();
 
-                    mvprintw(LINES - 1, 0, "Press any key to return to menu...");
-                    refresh();        
-                    
-                    getch();          // PAUSE 
-                    clear();
-                }
-                else if (highlight == 1) {  // CPU Usage
-                    clear();
-
+                else if (highlight == 1)  // CPU Usage
                     get_sys_info();
 
-                    mvprintw(LINES - 1, 0, "Press any key to return to menu...");
-                    refresh();        
-                    
-                    getch();          // PAUSE 
-                    clear();
-                }
-                else if (highlight == 2) {  // Memory Info
-                    clear();
-                    
+                else if (highlight == 2)  // Memory Info                    
                     get_memory_info(); 
-                    
-                    mvprintw(LINES - 1, 0, "Press any key to return to menu...");
-                    refresh();        
-                    
-                    getch();          // PAUSE 
-                    clear();
-                }
+
+                else if (highlight == 3)    // Battery Info
+                    get_battery_info();
+                
+                //  {
+                mvprintw(LINES - 1, 0, "Press any key to return to menu...");
+                refresh();        
+                
+                getch();          // PAUSE 
+                clear();
+                // }
+
+
                 mvprintw(10, 5, "You selected: %s", choices[highlight]);
                 break;
+            
         }
         refresh(); 
     }
