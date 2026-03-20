@@ -8,7 +8,7 @@
 int row=0,col=0;
 
 void get_pid_info(const char * pid) {
-    char path[256], cmd[256], state;
+    char path[256];
     long rss;
     FILE *fp;
 
