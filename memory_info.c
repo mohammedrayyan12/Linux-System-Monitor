@@ -20,7 +20,7 @@ void get_memory_info() {
 
     memory dict = {-1,-1};
     char line[256];
-    int row =0;
+    int row = 3, col=5;
 
     while(fgets(line, sizeof line,proc_mem)) {
         int val;
@@ -28,7 +28,7 @@ void get_memory_info() {
         char size_unit[16];
         sscanf(line,"%s %d %s",label, &val, size_unit);  // format the data
 
-        mvprintw(row++,0,"%s", line);
+        mvprintw(row++,col,"%s", line);
 
         if (strcmp(label, "MemTotal:") == 0) dict.total_val = val;
         else if (strcmp(label, "MemAvailable:") == 0) dict.avalaible_val = val;
@@ -45,7 +45,7 @@ void get_memory_info() {
     int strikes = usedPercentage/5;
 
     // ASCII Art
-    mvprintw(row++, 2, "Usage: [");
+    mvprintw(row++, col, "Usage: [");
     attron(COLOR_PAIR(1));
     for(int i=0; i<strikes; i++) addch('#'); 
     attroff(COLOR_PAIR(1));

@@ -34,7 +34,7 @@ void get_load_avg(int *row, int *col) {
 void get_sys_info(void) {
     
     // to draw
-    int row=2, col=5;
+    int row=3, col=5;
 
     get_cpu_temp(&row, &col);
 

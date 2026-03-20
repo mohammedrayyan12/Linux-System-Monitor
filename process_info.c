@@ -5,7 +5,7 @@
 #include <ncurses.h>
 
 
-int row=0,col=0;
+int row=3,col=5;
 
 void get_pid_info(const char * pid) {
     char path[256];
