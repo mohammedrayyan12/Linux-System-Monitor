@@ -8,7 +8,11 @@
 void ui_menu() {
     initscr();
     noecho();
-    curs_set(0);        
+    curs_set(0); 
+    
+    timeout(1000);  // refresh every 1 sec
+    int mode = 0; // to be able to refresh menu items
+
     keypad(stdscr, TRUE); // enable arrow keys
 
     char *choices[] = { "Processes", "CPU Usage", "Memory Info", "Battery Info", "Exit" }; // options in menu
@@ -17,19 +21,32 @@ void ui_menu() {
     int highlight = 0;
 
     while(1) {
+        clear();
         // menu
-        for(int i = 0; i < len_menu; i++) {
-            if(i == highlight) 
-                attron(A_REVERSE); // highlight the selected option
+        if (mode == 0) {
+            for(int i = 0; i < len_menu; i++) {
+                mvprintw(1, 5, "--- ProcView Dashboard ---");
+                if(i == highlight) 
+                    attron(A_REVERSE); // highlight the selected option
+                
+                mvprintw(i + 3, 5, "%s", choices[i]);
+                attroff(A_REVERSE);
+            }
+        } else { // DATA VIEW MODE
+            mvprintw(1, 5, "Monitoring: %s (Press 'b' to go back)", choices[highlight]);
             
-            mvprintw(i + 2, 5, "%s", choices[i]);
-            attroff(A_REVERSE);
+            if (highlight == 0) get_process_info();
+            else if (highlight == 1) get_sys_info();
+            else if (highlight == 2) get_memory_info();
+            else if (highlight == 3) get_battery_info();
+            
+            mvprintw(LINES - 1, 5, "Last Update: [Live]");
         }
 
         // get user choice
         choice = getch();
 
-        switch(choice) {
+        if (mode == 0) switch(choice) {
             case KEY_UP:
                 highlight = (highlight == 0) ? len_menu-1 : highlight - 1;
                 break;
@@ -40,36 +57,21 @@ void ui_menu() {
             case 10:        // Enter key
 
                 clear();   // clear ui
+                mode = 1;  // change ui 
 
                 if(highlight == len_menu-1) // Exit selected
                     goto end;
 
-                else if (highlight == 0) // Processes
-                    get_process_info();
-
-                else if (highlight == 1)  // CPU Usage
-                    get_sys_info();
-
-                else if (highlight == 2)  // Memory Info                    
-                    get_memory_info(); 
-
-                else if (highlight == 3)    // Battery Info
-                    get_battery_info();
-                
-                //  {
-                mvprintw(LINES - 1, 0, "Press any key to return to menu...");
-                refresh();        
-                
-                getch();          // PAUSE 
-                clear();
-                // }
-
-
-                mvprintw(10, 5, "You selected: %s", choices[highlight]);
                 break;
             
+        } else {
+            if (choice == 'b' || choice == 10 || choice == KEY_LEFT) { // 'b' or Enter to go back
+                clear();
+                refresh();
+                mode = 0;
+            }
         }
-        refresh(); 
+        refresh();
     }
 
 end:
